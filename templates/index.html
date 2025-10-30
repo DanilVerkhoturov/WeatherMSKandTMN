@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Погода в Москве и Тюмени</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌤️ Погода в России</h1>
+            <p class="subtitle">Актуальная информация о погоде и времени</p>
+        </header>
+
+        <div class="weather-container">
+            <!-- Карточка Москвы -->
+            <div class="weather-card" id="moscow-card">
+                <div class="city-header">
+                    <h2>🏛️ Москва</h2>
+                    <div class="loading">Загрузка...</div>
+                </div>
+                <div class="weather-content">
+                    <div class="weather-icon" id="moscow-icon">🌍</div>
+                    <div class="weather-info">
+                        <div class="info-row">
+                            <span class="label">🕐 Время:</span>
+                            <span class="value" id="moscow-time">--:--:--</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">📅 Дата:</span>
+                            <span class="value" id="moscow-date">--.--.----</span>
+                        </div>
+                        <div class="info-row temperature">
+                            <span class="label">🌡️ Температура:</span>
+                            <span class="value" id="moscow-temp">--°C</span>
+                        </div>
+                        <div class="info-row feels-like">
+                            <span class="label">🤔 Ощущается как:</span>
+                            <span class="value" id="moscow-feels">--°C</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">☁️ Условия:</span>
+                            <span class="value" id="moscow-condition">--</span>
+                        </div>
+                        <div class="additional-info">
+                            <div class="info-item">
+                                <span>💨 Ветер:</span>
+                                <span id="moscow-wind">-- м/с</span>
+                            </div>
+                            <div class="info-item">
+                                <span>💧 Влажность:</span>
+                                <span id="moscow-humidity">--%</span>
+                            </div>
+                            <div class="info-item">
+                                <span>🔽 Давление:</span>
+                                <span id="moscow-pressure">-- мм</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Карточка Тюмени -->
+            <div class="weather-card" id="tyumen-card">
+                <div class="city-header">
+                    <h2>🏙️ Тюмень</h2>
+                    <div class="loading">Загрузка...</div>
+                </div>
+                <div class="weather-content">
+                    <div class="weather-icon" id="tyumen-icon">🌍</div>
+                    <div class="weather-info">
+                        <div class="info-row">
+                            <span class="label">🕐 Время:</span>
+                            <span class="value" id="tyumen-time">--:--:--</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">📅 Дата:</span>
+                            <span class="value" id="tyumen-date">--.--.----</span>
+                        </div>
+                        <div class="info-row temperature">
+                            <span class="label">🌡️ Температура:</span>
+                            <span class="value" id="tyumen-temp">--°C</span>
+                        </div>
+                        <div class="info-row feels-like">
+                            <span class="label">🤔 Ощущается как:</span>
+                            <span class="value" id="tyumen-feels">--°C</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">☁️ Условия:</span>
+                            <span class="value" id="tyumen-condition">--</span>
+                        </div>
+                        <div class="additional-info">
+                            <div class="info-item">
+                                <span>💨 Ветер:</span>
+                                <span id="tyumen-wind">-- м/с</span>
+                            </div>
+                            <div class="info-item">
+                                <span>💧 Влажность:</span>
+                                <span id="tyumen-humidity">--%</span>
+                            </div>
+                            <div class="info-item">
+                                <span>🔽 Давление:</span>
+                                <span id="tyumen-pressure">-- мм</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Данные обновляются автоматически каждые 60 секунд</p>
+            <p class="last-update">Последнее обновление: <span id="last-update">--</span></p>
+            <button id="refresh-btn" class="refresh-btn">🔄 Обновить сейчас</button>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
